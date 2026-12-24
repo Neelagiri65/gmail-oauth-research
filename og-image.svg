@@ -16,5 +16,5 @@
   <text x="80" y="290" font-family="Inter, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#FFFDED" letter-spacing="-2">124 Repositories.</text>
   <text x="80" y="380" font-family="Inter, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#FFFDED" letter-spacing="-2">Four Ecosystems.</text>
   <text x="80" y="470" font-family="Inter, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#E9C46A" letter-spacing="-2">One Broken Assumption.</text>
-  <text x="80" y="555" font-family="JetBrains Mono, monospace" font-size="22" fill="#b8a4b2">Google OAuth handlers keying on email instead of sub. Sourcegraph scan, April 2026.</text>
+  <text x="80" y="555" font-family="JetBrains Mono, monospace" font-size="22" fill="#b8a4b2">Code-search matches for email lookups in Google sign-in code. Sourcegraph, April 2026.</text>
 </svg>

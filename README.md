@@ -1,42 +1,46 @@
 # Gmail OAuth Email-Keying Research
 
-Code-pattern audit across 2M+ public repositories on Sourcegraph. 124 open-source projects still key Google OAuth handlers on `email` instead of the stable `sub` claim.
+In April 2026 a code-search query over Sourcegraph's public code index matched 124 repositories where Google sign-in code references `email` next to a user lookup, instead of the stable `sub` claim. Three were read by hand. The 124 is a count of pattern matches, not of confirmed vulnerabilities.
 
-**Full report with tables, severity breakdown, and methodology:** https://neelagiri65.github.io/gmail-oauth-research/
+> **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), is parked: maintenance only since June 2026.
+
+**Full report with tables, project status, and methodology:** https://neelagiri65.github.io/gmail-oauth-research/
 
 ## Summary
 
-- **Scope:** 2M+ non-archived, non-forked public repos
-- **Findings:** 124 repositories with email-keyed Google OAuth handlers
+- **Scope:** a code-search query over Sourcegraph's public index (non-archived, non-forked repositories), April 2026
+- **Findings:** 124 repositories matched the search pattern; three were read by hand
 - **Ecosystems:** Passport.js (73), Ruby/OmniAuth (19), NextAuth (17), Python/Django (15)
-- **Notable hits:** PostHog (32K stars, CRITICAL), LibreChat (35K, HIGH), GitLab (24K, HIGH), MeshCentral (6.4K, CRITICAL), CircuitVerse (1.2K, CRITICAL)
-- **Reference implementation:** cal.com (41K stars) uses `token.sub` as the primary identity key
+- **Verified or fixed:** CircuitVerse (open; `from_omniauth` looks users up by email only, `uid` is stored but not used for lookup; read from code, not reproduced), ztnet (fixed upstream on 14 April 2026, [PR #884](https://github.com/sinamics/ztnet/pull/884)), gogcli (reported separately; fixed upstream on 28 April 2026)
+- **Withdrawn:** PostHog (retracted; the finding was a false positive), LibreChat (not a vulnerability)
+- **Not verified:** every other named project, including GitLab, MeshCentral and Ubicloud, is a pattern match only
+- **Reference implementation:** cal.com (41K stars) uses `token.sub` as the primary identity key. It matched the query and is still counted in the 124.
 
 ## Why this matters
 
-Google enabled Gmail username changes in March 2026. For twenty years, `email` was treated as a stable unique identifier across OAuth integrations. It never was. The `sub` claim in the OIDC ID token is the only stable identifier Google guarantees.
+On 31 March 2026 Google began letting users in the US change their Gmail address. Many OAuth integrations treat `email` as a stable unique identifier. It is not one. The `sub` claim in the OIDC ID token is the stable identifier.
 
-Projects that key users on email will fracture identity on rename: duplicate accounts, orphaned data, broken audit trails, lost access.
+Google's guidance for developers ([Google Developers Blog, 2 April 2026](https://developers.googleblog.com/en/supporting-google-account-username-change-in-your-app/)) describes two cases. While the grant a user gave an app before the change is active, Google keeps sending the old address. After the user revokes that grant, the next sign-in returns the new address, which Google says "may cause" duplicate accounts in an app that looks users up by email. The `sub` claim does not change in either case.
 
 ## Methodology
 
-Sourcegraph public code search. Non-archived, non-forked repositories only. Library-specific patterns in each ecosystem. Manual verification on sampled results. 0% false positive rate on sample.
+Sourcegraph public code search, April 2026. Non-archived, non-forked repositories only. Library-specific patterns in each ecosystem. Three of the 124 matched repositories were read by hand. No error rate is given for the rest: the sample is too small to support one, and one of the reports filed from this work (PostHog) was wrong.
 
 Full methodology section in the [report](https://neelagiri65.github.io/gmail-oauth-research/).
 
 ## What to do
 
 1. Switch your primary identity key to `sub` (or `googleId` / `profile.id` depending on your library). Email becomes a display field.
-2. Add Semgrep rules to your CI to catch email-keying before it ships: [authdrift](https://github.com/Neelagiri65/authdrift)
-3. Audit code generators and scaffolds. If you scaffolded from a template with an email-keyed auth handler, the vulnerability is baked in.
+2. Search your own sign-in code for user lookups by email. [authdrift](https://github.com/Neelagiri65/authdrift) is a small set of Semgrep rules for this pattern in JavaScript, TypeScript and Python. It has no Ruby rule. A finding is a place to review, not a confirmed vulnerability.
+3. Audit code generators and scaffolds. If you scaffolded from a template whose auth handler looks users up by email, your project may have the same pattern.
 
 ## Related
 
-- Scanner / Semgrep ruleset: [authdrift](https://github.com/Neelagiri65/authdrift)
+- Semgrep ruleset (parked, maintenance only): [authdrift](https://github.com/Neelagiri65/authdrift)
 - Full essay on the rename cascade: [Google Externalised the Cost of Renaming Gmail](https://nativerse-ventures.com/gmail-rename-cascade)
 
 ## Author
 
 Srinathprasanna Shanmugam · [LinkedIn](https://www.linkedin.com/in/srinathprasanna/)
 
-Published 13 April 2026.
+Published 16 April 2026. Corrected 24 December 2026.
