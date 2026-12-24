@@ -211,7 +211,7 @@
 
                 <div class="repo-card">
                     <h3>Correction, 24 December 2026</h3>
-                    <p class="repo-desc">This page was corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories (they are pattern matches, three of which were read by hand), gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and said a rename guarantees a duplicate account. Those statements have been removed or reworded below. The page was also dated 13 April 2026; it was first published on 16 April 2026. The related tool, <a href="https://github.com/Neelagiri65/authdrift">authdrift</a>, is parked: maintenance only since June 2026.</p>
+                    <p class="repo-desc">This page was corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories (they are pattern matches, three of which were read by hand), gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and said a rename guarantees a duplicate account. Those statements have been removed or reworded below. Projects that were named without being verified have been removed from the page. The page was also dated 13 April 2026; it was first published on 16 April 2026. The related tool, <a href="https://github.com/Neelagiri65/authdrift">authdrift</a>, is parked: maintenance only since June 2026.</p>
                 </div>
 
                 <h2>How to read this</h2>
@@ -244,13 +244,6 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><a href="https://github.com/f/awesome-chatgpt-prompts">prompts.chat</a></td>
-                            <td><span class="stars">159K</span></td>
-                            <td>NextAuth</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td><code>user.email</code> in an auth-related file</td>
-                        </tr>
-                        <tr>
                             <td><a href="https://github.com/calcom/cal.com">cal.com</a></td>
                             <td><span class="stars">41K</span></td>
                             <td>NextAuth</td>
@@ -272,48 +265,6 @@
                             <td>Google sign-in looks users up by <code>sub</code> first</td>
                         </tr>
                         <tr>
-                            <td><a href="https://github.com/gitlabhq/gitlabhq">GitLab</a></td>
-                            <td><span class="stars">24K</span></td>
-                            <td>Ruby/OmniAuth</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td><code>email</code> + <code>find_by</code> search match</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/ubicloud/ubicloud">Ubicloud</a></td>
-                            <td><span class="stars">12K</span></td>
-                            <td>Ruby/OmniAuth</td>
-                            <td>Pattern match. Not verified. Issue closed as not planned.</td>
-                            <td><code>email</code> + <code>find_or_create</code> search match</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/antiwork/gumroad">Gumroad</a></td>
-                            <td><span class="stars">8.8K</span></td>
-                            <td>Ruby/OmniAuth</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td><code>email</code> + <code>find_by</code> search match</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/Ylianst/MeshCentral">MeshCentral</a></td>
-                            <td><span class="stars">6.4K</span></td>
-                            <td>Passport.js</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td>Email reference in Google sign-in code</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/angular-fullstack/generator-angular-fullstack">angular-fullstack</a></td>
-                            <td><span class="stars">6K</span></td>
-                            <td>Passport.js</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td>Email reference in a scaffold template (code generator)</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/robinkarlberg/transfer.zip-web">transfer.zip</a></td>
-                            <td><span class="stars">1.5K</span></td>
-                            <td>Passport.js</td>
-                            <td>Pattern match. Not verified.</td>
-                            <td>Email reference in Google sign-in code</td>
-                        </tr>
-                        <tr>
                             <td><a href="https://github.com/CircuitVerse/CircuitVerse">CircuitVerse</a></td>
                             <td><span class="stars">1.2K</span></td>
                             <td>Ruby/OmniAuth</td>
@@ -330,7 +281,7 @@
                     </tbody>
                 </table>
 
-                <p>The other 112 matched repositories had fewer than 1K stars. By ecosystem the 124 matches were Passport.js (73 repos), NextAuth (17), Python/Django (15), Ruby/OmniAuth (19).</p>
+                <p>The other matched repositories were not read by hand, so they are no longer named here. By ecosystem the 124 matches were Passport.js (73 repos), NextAuth (17), Python/Django (15), Ruby/OmniAuth (19).</p>
 
                 <h2>What was verified or fixed</h2>
 
@@ -363,15 +314,11 @@
                     <p class="repo-desc">Not a row in the table above. Reported on 16 April 2026 (<a href="https://github.com/openclaw/gogcli/issues/504">issue #504</a>). The maintainer fixed it on <code>main</code> on 28 April 2026.</p>
                 </div>
 
-                <h2>Findings withdrawn or not confirmed</h2>
+                <h2>Findings withdrawn</h2>
 
                 <p><strong>PostHog.</strong> The finding was wrong. PostHog's Google sign-in has looked users up by <code>sub</code> first since January 2025. The earlier version of this page said the handler used email as a key for <code>get_or_create</code>. That was not accurate. The <a href="https://github.com/PostHog/posthog/issues/54276">upstream issue</a> was corrected and closed by the reporter on 24 December 2026. PostHog carries no severity rating here.</p>
 
                 <p><strong>LibreChat.</strong> Not a vulnerability. The code looks users up by Google ID first. A fallback on a verified email binds only a legacy account that has no stored provider ID. The earlier version said a rename creates a new user and orphans chat history, and that this had been manually verified. That was a reading of a fallback branch, not something shown to occur. At most this is informational. No credit is claimed for LibreChat's current code.</p>
-
-                <p><strong>Ubicloud.</strong> The <a href="https://github.com/ubicloud/ubicloud/issues/5225">upstream issue</a> was closed as not planned on 13 October 2026 with no comments. The code has not been re-read, so this page makes no claim about its current state.</p>
-
-                <p><strong>GitLab, MeshCentral, Gumroad, prompts.chat, angular-fullstack and transfer.zip.</strong> Pattern matches that were not verified. No report was filed with any of them. The earlier version described what a rename would do to their users. Those descriptions did not rest on verified code paths and have been removed.</p>
 
                 <h2>A match that keys on sub</h2>
 

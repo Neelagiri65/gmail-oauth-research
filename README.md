@@ -2,7 +2,7 @@
 
 In April 2026 a code-search query over Sourcegraph's public code index matched 124 repositories where Google sign-in code references `email` next to a user lookup, instead of the stable `sub` claim. Three were read by hand. The 124 is a count of pattern matches, not of confirmed vulnerabilities.
 
-> **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), is parked: maintenance only since June 2026.
+> **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. Projects that were named without being verified have been removed from this README and the page. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), is parked: maintenance only since June 2026.
 
 **Full report with tables, project status, and methodology:** https://neelagiri65.github.io/gmail-oauth-research/
 
@@ -13,7 +13,7 @@ In April 2026 a code-search query over Sourcegraph's public code index matched 1
 - **Ecosystems:** Passport.js (73), Ruby/OmniAuth (19), NextAuth (17), Python/Django (15)
 - **Verified or fixed:** CircuitVerse (open; `from_omniauth` looks users up by email only, `uid` is stored but not used for lookup; read from code, not reproduced), ztnet (fixed upstream on 14 April 2026, [PR #884](https://github.com/sinamics/ztnet/pull/884)), gogcli (reported separately; fixed upstream on 28 April 2026)
 - **Withdrawn:** PostHog (retracted; the finding was a false positive), LibreChat (not a vulnerability)
-- **Not verified:** every other named project, including GitLab, MeshCentral and Ubicloud, is a pattern match only
+- **Not named:** the other matched repositories were not read by hand, so they are no longer named here
 - **Reference implementation:** cal.com (41K stars) used `token.sub` as the primary identity key when inspected in April 2026. It matched the query and is still counted in the 124.
 
 ## Why this matters
