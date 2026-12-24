@@ -13,7 +13,7 @@ In April 2026 a code-search query over Sourcegraph's public code index matched 1
 - **Ecosystems:** Passport.js (73), Ruby/OmniAuth (19), NextAuth (17), Python/Django (15)
 - **Verified or fixed:** CircuitVerse (open; `from_omniauth` looks users up by email only, `uid` is stored but not used for lookup; read from code, not reproduced), ztnet (fixed upstream on 14 April 2026, [PR #884](https://github.com/sinamics/ztnet/pull/884)), gogcli (reported separately; fixed upstream on 28 April 2026)
 - **Withdrawn:** PostHog (retracted; the finding was a false positive), LibreChat (not a vulnerability)
-- **Not named:** the other matched repositories were not read by hand, so they are no longer named here
+- **Not named:** the other matched repositories are not named here
 - **Reference implementation:** cal.com (41K stars), when read in April 2026, looked users up in its sign-in callback by provider and Google account ID (the `sub` value) and updated the stored email when the address changed. It matched the query and is still counted in the 124.
 
 ## Why this matters
