@@ -1,6 +1,6 @@
 # Gmail OAuth Email-Keying Research
 
-In April 2026 a code-search query over Sourcegraph's public code index matched 124 repositories where Google sign-in code references `email` next to a user lookup, instead of the stable `sub` claim. Three were read by hand. The 124 is a count of pattern matches, not of confirmed vulnerabilities.
+In April 2026 a code-search query over Sourcegraph's public code index matched 124 repositories where Google sign-in code references `email` next to a user lookup. The query was looking for code that uses email where the stable `sub` claim belongs. Three were read by hand. The 124 is a count of pattern matches, not of confirmed vulnerabilities.
 
 > **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. Projects that were named without being verified have been removed from this README and the page. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), is parked: maintenance only since June 2026.
 
@@ -14,7 +14,7 @@ In April 2026 a code-search query over Sourcegraph's public code index matched 1
 - **Verified or fixed:** CircuitVerse (open; `from_omniauth` looks users up by email only, `uid` is stored but not used for lookup; read from code, not reproduced), ztnet (fixed upstream on 14 April 2026, [PR #884](https://github.com/sinamics/ztnet/pull/884)), gogcli (reported separately; fixed upstream on 28 April 2026)
 - **Withdrawn:** PostHog (retracted; the finding was a false positive), LibreChat (not a vulnerability)
 - **Not named:** the other matched repositories were not read by hand, so they are no longer named here
-- **Reference implementation:** cal.com (41K stars) used `token.sub` as the primary identity key when inspected in April 2026. It matched the query and is still counted in the 124.
+- **Reference implementation:** cal.com (41K stars), when read in April 2026, looked users up in its sign-in callback by provider and Google account ID (the `sub` value) and updated the stored email when the address changed. It matched the query and is still counted in the 124.
 
 ## Why this matters
 
@@ -24,7 +24,7 @@ Google's guidance for developers ([Google Developers Blog, 2 April 2026](https:/
 
 ## Methodology
 
-Sourcegraph public code search, April 2026. Non-archived, non-forked repositories only. Library-specific patterns in each ecosystem. Three of the 124 matched repositories were read by hand. No error rate is given for the rest: the sample is too small to support one, and one of the reports filed from this work (PostHog) was wrong.
+Sourcegraph public code search, April 2026. Non-archived, non-forked repositories only. Library-specific patterns in each ecosystem. Three were read by hand in April 2026: cal.com, LibreChat and one small project that is not named here. For this correction, PostHog, LibreChat and CircuitVerse were re-read in December 2026. No error rate is given for the rest: the sample is too small to support one, and one of the reports filed from this work (PostHog) was wrong.
 
 Full methodology section in the [report](https://neelagiri65.github.io/gmail-oauth-research/).
 

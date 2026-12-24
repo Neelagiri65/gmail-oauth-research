@@ -155,8 +155,6 @@
         .data-table a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(233, 196, 106, 0.2); }
         .data-table a:hover { border-color: var(--gold); }
 
-        .severity-critical { color: var(--red); font-weight: 600; font-family: var(--mono); font-size: 12px; }
-        .severity-high { color: var(--orange); font-weight: 600; font-family: var(--mono); font-size: 12px; }
         .severity-safe { color: var(--green); font-weight: 600; font-family: var(--mono); font-size: 12px; }
 
         .stars { font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
@@ -216,7 +214,7 @@
 
                 <h2>How to read this</h2>
 
-                <p><strong>The 124</strong> is the number of repositories that matched a search pattern in April 2026. A match means a file references an email value next to a user lookup in Google sign-in code. It is not a count of confirmed vulnerabilities. Three were read by hand in April 2026. Some named projects were re-read for this correction, as noted below. The others have not been verified.</p>
+                <p><strong>The 124</strong> is the number of repositories that matched a search pattern in April 2026. A match means a file references an email value next to a user lookup in Google sign-in code. It is not a count of confirmed vulnerabilities. Three were read by hand in April 2026: cal.com, LibreChat and one small project that is not named here. For this correction, PostHog, LibreChat and CircuitVerse were re-read in December 2026. The others have not been verified.</p>
 
                 <p><strong>Popularity</strong> is GitHub stars as recorded in April 2026. Not a perfect proxy for real-world deployments but the best public signal available.</p>
 
@@ -247,8 +245,8 @@
                             <td><a href="https://github.com/calcom/cal.com">cal.com</a></td>
                             <td><span class="stars">41K</span></td>
                             <td>NextAuth</td>
-                            <td>Manually inspected. Keys on <code>sub</code>.</td>
-                            <td><code>token.sub</code> as primary key</td>
+                            <td>Read by hand in April 2026.</td>
+                            <td>Provider account ID (<code>sub</code>) lookup</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/danny-avila/LibreChat">LibreChat</a></td>
@@ -292,7 +290,7 @@
                         <span>Ruby/OmniAuth</span>
                         <span>Open</span>
                     </div>
-                    <p class="repo-desc">Digital circuit simulator used in education. Students can sign in with Google. On the default branch as of 30 November 2026, the <code>from_omniauth</code> method in <code>app/models/user.rb</code> looks users up by email only. The <code>uid</code> is stored on creation but not used for lookup. This was read from the code. It has not been reproduced against a running instance. If a student changes their Gmail address and later signs in under the new address, the lookup may not find the existing account. The <a href="https://github.com/CircuitVerse/CircuitVerse/issues/7262">upstream issue</a> is open.</p>
+                    <p class="repo-desc">Digital circuit simulator used in education. Students can sign in with Google. On the default branch when re-read on 23 December 2026, the <code>from_omniauth</code> method in <code>app/models/user.rb</code> looks users up by email only. The <code>uid</code> is stored on creation but not used for lookup. This was read from the code. It has not been reproduced against a running instance. If a student changes their Gmail address and later signs in under the new address, the lookup may not find the existing account. The <a href="https://github.com/CircuitVerse/CircuitVerse/issues/7262">upstream issue</a> is open.</p>
                 </div>
 
                 <div class="repo-card">
@@ -316,20 +314,20 @@
 
                 <h2>Findings withdrawn</h2>
 
-                <p><strong>PostHog.</strong> The finding was wrong. PostHog's Google sign-in has looked users up by <code>sub</code> first since January 2025. The earlier version of this page said the handler used email as a key for <code>get_or_create</code>. That was not accurate. The <a href="https://github.com/PostHog/posthog/issues/54276">upstream issue</a> was corrected and closed by the reporter on 24 December 2026. PostHog carries no severity rating here.</p>
+                <p><strong>PostHog.</strong> The finding was wrong. PostHog's Google sign-in has looked users up by <code>sub</code> first since January 2025. The earlier version of this page said the handler used email as a key for <code>get_or_create</code>. That was not accurate. The <a href="https://github.com/PostHog/posthog/issues/54276">upstream issue</a> was corrected and closed by the reporter on 23 December 2026. PostHog carries no severity rating here.</p>
 
-                <p><strong>LibreChat.</strong> Not a vulnerability. The code looks users up by Google ID first. A fallback on a verified email binds only a legacy account that has no stored provider ID. The earlier version said a rename creates a new user and orphans chat history, and that this had been manually verified. That was a reading of a fallback branch, not something shown to occur. At most this is informational. No credit is claimed for LibreChat's current code.</p>
+                <p><strong>LibreChat.</strong> Not a vulnerability. The code looks users up by Google ID first. A fallback on a verified email binds only a legacy account that has no stored provider ID. The earlier version said a rename creates a new user and orphans chat history, and that this had been manually verified. That was a reading of a fallback branch, not something shown to occur. At most this is informational.</p>
 
-                <h2>A match that keys on sub</h2>
+                <h2>A match that looks users up by account ID</h2>
 
                 <div class="repo-card">
                     <h3><a href="https://github.com/calcom/cal.com">cal.com</a></h3>
                     <div class="repo-meta">
                         <span>41,124 stars</span>
                         <span>NextAuth</span>
-                        <span class="severity-safe">KEYS ON SUB</span>
+                        <span class="severity-safe">ACCOUNT ID LOOKUP</span>
                     </div>
-                    <p class="repo-desc">Scheduling platform. 41K stars. When read in April 2026 it used <code>token.sub</code> as the primary identity key (line 581 in their auth config at the time). Email was used for rate limiting only. This is the pattern to follow. An app that keys on <code>sub</code> is not affected by a Gmail rename.</p>
+                    <p class="repo-desc">Scheduling platform. When read in April 2026 its sign-in callback looked users up by provider and Google account ID (the <code>sub</code> value), and updated the stored email when the address changed. An app that looks users up this way is not affected by a Gmail rename.</p>
                 </div>
 
                 <h2>Ecosystem breakdown</h2>
@@ -361,7 +359,7 @@
                     </tbody>
                 </table>
 
-                <p>Passport.js dominates the count. Almost 60% of all matched repos use it. The library itself isn't the problem. Many tutorials and Stack Overflow answers show <code>profile.emails[0].value</code> as the identity key. Google's documentation says to key on <code>sub</code>, and since 31 March 2026 a Gmail address can change.</p>
+                <p>Passport.js dominates the count. Almost 60% of all matched repos use it. The library itself isn't the problem; the pattern is how the handler is written. Google's documentation says to key on <code>sub</code>.</p>
 
                 <h2>Methodology</h2>
 
@@ -374,14 +372,14 @@
                     <li><strong>Ruby:</strong> <code>omniauth-google-oauth2</code> + <code>email</code> + <code>find_by</code>/<code>find_or_create</code>/<code>where</code></li>
                 </ul>
 
-                <p>The query matched 124 repositories. Three were read by hand. No error rate is given for the rest: the sample is too small to support one, and one of the reports filed from this work (PostHog) was wrong.</p>
+                <p>The query matched 124 repositories. Three were read by hand in April 2026. No error rate is given for the rest: the sample is too small to support one, and one of the reports filed from this work (PostHog) was wrong.</p>
 
-                <p>cal.com matched the initial Sourcegraph query. Manual inspection confirmed it uses <code>token.sub</code> as the primary key. It is still counted in the 124, so the pattern matches include one repository verified as <code>sub</code>-keyed.</p>
+                <p>cal.com matched the initial Sourcegraph query. When read by hand in April 2026 its sign-in callback looked users up by provider and Google account ID (the <code>sub</code> value). It is still counted in the 124, so the pattern matches include one repository found to look users up by account ID.</p>
 
                 <h2>What you should do now</h2>
 
                 <ol>
-                    <li><strong>Switch your primary identity key to <code>sub</code></strong> (or <code>googleId</code> / <code>profile.id</code> depending on your library). Email becomes a display field. The cal.com pattern.</li>
+                    <li><strong>Switch your primary identity key to <code>sub</code></strong> (or <code>googleId</code> / <code>profile.id</code> depending on your library). Email becomes a display field.</li>
                     <li><strong>Search your own sign-in code for user lookups by email.</strong> <a href="https://github.com/Neelagiri65/authdrift">authdrift</a> is a small set of Semgrep rules for this pattern in JavaScript, TypeScript and Python. It has no Ruby rule. A finding is a place to review, not a confirmed vulnerability.</li>
                     <li><strong>Audit any code generators or scaffolds you use.</strong> If you scaffolded from a template whose auth handler looks users up by email, your project may have the same pattern. Check the auth handler.</li>
                 </ol>
