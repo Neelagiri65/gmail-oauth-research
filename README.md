@@ -14,7 +14,7 @@ In April 2026 a code-search query over Sourcegraph's public code index matched 1
 - **Verified or fixed:** CircuitVerse (open; `from_omniauth` looks users up by email only, `uid` is stored but not used for lookup; read from code, not reproduced), ztnet (fixed upstream on 14 April 2026, [PR #884](https://github.com/sinamics/ztnet/pull/884)), gogcli (reported separately; fixed upstream on 28 April 2026)
 - **Withdrawn:** PostHog (retracted; the finding was a false positive), LibreChat (not a vulnerability)
 - **Not verified:** every other named project, including GitLab, MeshCentral and Ubicloud, is a pattern match only
-- **Reference implementation:** cal.com (41K stars) uses `token.sub` as the primary identity key. It matched the query and is still counted in the 124.
+- **Reference implementation:** cal.com (41K stars) used `token.sub` as the primary identity key when inspected in April 2026. It matched the query and is still counted in the 124.
 
 ## Why this matters
 
