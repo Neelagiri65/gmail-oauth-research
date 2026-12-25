@@ -2,7 +2,7 @@
 
 In April 2026 a code-search query over Sourcegraph's public code index matched 124 repositories where Google sign-in code references `email` next to a user lookup. The query was looking for code that uses email where the stable `sub` claim belongs. Three were read by hand. The 124 is a count of pattern matches, not of confirmed vulnerabilities.
 
-> **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. Projects that were named without being verified have been removed from this README and the page. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), is parked: maintenance only since June 2026.
+> **Correction, 24 December 2026.** This README and the report page were corrected on 24 December 2026. The earlier version put severity labels on named projects that had only matched a search pattern and had not been verified, and it presented one project, PostHog, as affected when that finding was a false positive. It also described the 124 as affected repositories, gave the size of the search index as the scope of the audit, quoted a false-positive rate from a sample too small to support one, and gave 13 April 2026 as the publication date (the first publication was 16 April 2026). Those statements have been removed or reworded. Projects that were named without being verified have been removed from this README and the page. The related tool, [authdrift](https://github.com/Neelagiri65/authdrift), was archived on 25 December 2026, and so was this repository: both are read-only. A guide to the fix is at [nativerse-ventures.com/oauth-sub-claim](https://nativerse-ventures.com/oauth-sub-claim).
 
 **Full report with tables, project status, and methodology:** https://neelagiri65.github.io/gmail-oauth-research/
 
@@ -36,7 +36,7 @@ Full methodology section in the [report](https://neelagiri65.github.io/gmail-oau
 
 ## Related
 
-- Semgrep ruleset (parked, maintenance only): [authdrift](https://github.com/Neelagiri65/authdrift)
+- Semgrep ruleset (archived 25 December 2026): [authdrift](https://github.com/Neelagiri65/authdrift)
 - Full essay on the rename cascade: [Google Externalised the Cost of Renaming Gmail](https://nativerse-ventures.com/gmail-rename-cascade)
 
 ## Author
